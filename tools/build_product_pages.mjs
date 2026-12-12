@@ -52,9 +52,11 @@ function page(p) {
   <meta property="og:title" content="${esc(p.name)} | Marland Continental">
   <meta property="og:image" content="${R}assets/img/products/${p.slug}/cover.jpg">
   <link rel="icon" type="image/png" href="${R}assets/img/brand/favicon.png">
+  <link rel="apple-touch-icon" href="${R}assets/img/brand/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a1f44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${R}css/styles.css">
 </head>
 <body class="has-quote-bar">

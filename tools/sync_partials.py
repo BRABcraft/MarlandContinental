@@ -18,7 +18,7 @@ def header(page, dark):
   <header class="site-header{' is-dark' if dark else ''}" data-header>
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Marland Continental home">
-        <img src="assets/img/brand/logo-horizontal.png" alt="Marland Continental" width="996" height="250">
+        <img src="assets/img/brand/logo-horizontal{'-light' if dark else ''}.png" alt="Marland Continental" width="1000" height="250">
       </a>
       <nav class="nav" id="site-nav" data-nav aria-label="Main">
 {links}
@@ -32,7 +32,7 @@ FOOTER = '''<footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img class="logo" src="assets/img/brand/logo-horizontal.png" alt="Marland Continental" width="996" height="250">
+          <img class="logo" src="assets/img/brand/logo-horizontal-light.png" alt="Marland Continental" width="1000" height="250">
           <p>Athletic facilities built from shipping containers. A pre-seed startup based in Portsmouth, Virginia.</p>
           <a class="stadia-lockup" href="about.html#ecosystem" aria-label="A Stadia IP company"><span>A company of</span><img src="assets/img/brand/stadia-mark-white.png" alt="" width="187" height="229"><img src="assets/img/brand/stadia-wordmark-white.png" alt="Stadia IP" width="719" height="102"></a>
         </div>
