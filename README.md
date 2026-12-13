@@ -14,9 +14,11 @@ Each page is a folder with its own `index.html` (for example `buy/index.html`), 
 | `buy/` | Designs and estimated prices: category filters (`?cat=seating`), sort, and product cards. Old `?p=<slug>` links redirect to the product page |
 | `buy/<product>/` | Product pages (e.g. `buy/40-foot-bleachers/`): images and description on the left; sticky panel on the right with tier, purchase type, options (ⓘ tooltips), delivered price and the quote button; order form below. Accepts `?tier=` |
 | `markets/` | Future Markets: Military (mobile gym), Emergency Services (shelter), Education (STEM lab), Entertainment (pop-up store), Infrastructure (bus stop) |
-| `contact/` | Contact form. Accepts `?type=<buyer\|partner\|rental\|markets\|investor\|press\|other>&p=<slug>` to prefill |
+| `contact/` | Contact form. Accepts `?type=<buyer\|partner\|rental\|markets\|investor\|cofounder\|press\|other>&p=<slug>` to prefill; landing pages also pass `&topic=<schools\|housing\|military\|invest\|cofound>` to start the message |
 | `about/` | Team headshots, story, roadmap (`#status`), partners (`#ecosystem`), home base |
 | `privacy/` | Privacy policy describing what the forms collect and where it's stored |
+| `schools/`, `housing/`, `military/` | Landing pages for non-athletic buyers (classrooms and labs, container housing, base facilities). Concepts only, with image placeholders. Not linked from the home page, nav or footer: share the URLs directly |
+| `invest/` | Landing page for investors and possible co-founders: the $33,000 raise for the first container, traction, ways to help. Also unlinked |
 
 ## Run locally
 

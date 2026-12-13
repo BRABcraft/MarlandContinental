@@ -110,10 +110,6 @@ b = SITE + "brand/"
 for old in ["stadia-ip.png", "robot.png", "mark.png"]:  # old deck-derived files; keep struxure-mark.png and stadia-*.png
     if os.path.exists(b + old): os.remove(b + old)
 if os.path.exists(SITE + "stadium-974.jpg"): os.remove(SITE + "stadium-974.jpg")
-shutil.copy(ASSETS + "Logo-removebg-preview.png", b + "logo-horizontal.png")
-shutil.copy(ASSETS + "Logo_name-removebg-preview.png", b + "logo-stacked.png")
-icon = Image.open(ASSETS + "Icon-removebg-preview.png").convert("RGBA"); icon = icon.crop(icon.getbbox())
-s = max(icon.size); sq = Image.new("RGBA", (s, s), (0, 0, 0, 0)); sq.paste(icon, ((s - icon.width) // 2, (s - icon.height) // 2))
-fav = Image.new("RGBA", (64, 64), (255, 255, 255, 0)); m = sq.resize((56, 56), Image.LANCZOS); fav.paste(m, (4, 4), m); fav.save(b + "favicon.png")
+# Marland logos, favicon and share card come from tools/build_brand.py
 print("done")
 print("brand:", os.listdir(b))
