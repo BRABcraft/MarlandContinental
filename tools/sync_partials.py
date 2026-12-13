@@ -78,7 +78,7 @@ PROOF = '''<section class="section bg-white proof" id="proof" aria-labelledby="p
       <div class="section-head split">
         <h2 class="h2" id="proof-title">What athletic directors told us</h2>
         <a class="btn btn-outline" href="contact.html?type=buyer">Talk to us</a>
-        <p class="lede">This fall we showed our renderings and estimated prices to athletic directors, coaches and administrators at nine Virginia high schools, colleges and parks departments, and asked what they would buy. Two said they’re interested in purchasing.</p>
+        <p class="lede">This fall we showed our renderings and estimated prices to athletic directors, coaches and administrators at nine Virginia high schools, colleges and parks departments, and asked what they would buy. Two said they’re interested in purchasing. Three more organizations outside the survey have told us they’re interested too, so five are interested so far.</p>
       </div>
 
       <div class="proof-interest">
@@ -104,6 +104,15 @@ PROOF = '''<section class="section bg-white proof" id="proof" aria-labelledby="p
         </article>
       </div>
 
+      <div class="proof-more">
+        <h3 class="proof-more-title">Also interested, outside the survey</h3>
+        <ul class="proof-more-list">
+          <li><span class="proof-more-k">University · Norfolk, VA</span><strong>Old Dominion University</strong></li>
+          <li><span class="proof-more-k">University · Hampton, VA</span><strong>Hampton University</strong></li>
+          <li><span class="proof-more-k">Nonprofit · Portsmouth, VA</span><strong>Portsmouth Partnership</strong></li>
+        </ul>
+      </div>
+
       <div class="proof-quotes">
         <figure class="quote-card">{Q}<blockquote>Cool idea and nice use of containers. Would be interested in seeing [them] in person for a better feel.</blockquote><figcaption>Parks &amp; recreation administrator, Virginia county</figcaption></figure>
         <figure class="quote-card">{Q}<blockquote>This could be an option at our remote school locations that do not have concession buildings.</blockquote><figcaption>On the concession stand · Virginia county</figcaption></figure>
@@ -112,7 +121,8 @@ PROOF = '''<section class="section bg-white proof" id="proof" aria-labelledby="p
       </div>
 
       <ul class="survey-facts">
-        <li><strong>9</strong> programs responded</li>
+        <li><strong>5</strong> organizations interested so far</li>
+        <li><strong>9</strong> programs responded to the survey</li>
         <li><strong>16 of 28</strong> price ratings were “about right”</li>
         <li><strong>6 of 9</strong> respondents picked the press box</li>
       </ul>
@@ -136,7 +146,9 @@ BLOCKS = {
 def put(html, name, content):
     return BLOCKS[name].sub(lambda m: content, html, count=1)
 
-PAGES = ("buyers", "partners", "buy", "markets", "contact", "about", "privacy")
+# Landing pages (schools, housing, military, invest) get the shared header and footer
+# but are not linked from the nav, the footer or the home page.
+PAGES = ("buyers", "partners", "buy", "markets", "contact", "about", "privacy", "schools", "housing", "military", "invest")
 PAGE_RE = re.compile(r'(href)="(index|' + "|".join(PAGES) + r')\.html([?#][^"]*)?"')
 ASSET_RE = re.compile(r'((?:src|href|content)=")((?:assets|css|js)/)')
 

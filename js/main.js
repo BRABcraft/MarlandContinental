@@ -598,6 +598,17 @@ const MC_ROOT = (function () {
     if (type) { const radio = $(`input[name="type"][value="${CSS.escape(type)}"]`, form); if (radio) radio.checked = true; }
     const p = bySlug(params.get("p"));
     const msg = $("textarea[name='message']", form);
+    /* Landing pages link here with ?topic= to start the message */
+    const TOPICS = {
+      schools: "We're interested in container classrooms, labs or other space for our school.",
+      housing: "We're interested in container housing.",
+      military: "We're interested in container facilities for a military installation or unit.",
+      invest: "I'm interested in investing in Marland Continental's first container.",
+      cofound: "I'm interested in joining Marland Continental as a co-founder."
+    };
+    const topicKey = params.get("topic");
+    const topic = Object.prototype.hasOwnProperty.call(TOPICS, topicKey) ? TOPICS[topicKey] : "";
+    if (!p && topic && msg && !msg.value) msg.value = topic + " ";
     if (p && msg && !msg.value) {
       msg.value = p.market
         ? `We're interested in the ${p.name} (${p.market}).`
