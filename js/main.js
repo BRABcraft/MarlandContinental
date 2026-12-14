@@ -8,7 +8,7 @@
    apps-script/Code.gs and the README for setup. */
 const MC_CONFIG = {
   email: "bill@stadiaip.com",
-  sheetsEndpoint: "https://script.google.com/macros/s/AKfycbyCJlh5_wXDFndF9P-CK_r_hQKG9ja1J2xDAEpMkbUtjjQnkflx70ih_atTVJ4WheHE/exec"
+  sheetsEndpoint: "https://script.google.com/macros/s/AKfycbyKwEwrhwWS52w4_AgINigOS3Va8EerselCOh4_8wlRbeXvwE1PEBz-vf1-2gErVmXUfw/exec"
 };
 
 /* Site root (where index.html lives), worked out from this script's own URL so
