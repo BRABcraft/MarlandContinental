@@ -19,6 +19,8 @@
  *   • "Contact Messages"       ← the contact page
  *   • "Consultation Requests"  ← the "free facility consultation" bar
  *
+ * Every submission is also emailed to MC_NOTIFY_EMAIL (below).
+ *
  * Rows are written by column NAME. Any field the site sends that the tab
  * doesn't have a column for yet is added on the right automatically.
  */
@@ -27,8 +29,9 @@ const MC_SPREADSHEET_NAME = "Marland Continental Quotes";
 // Optional: paste the sheet's ID (the long part of its URL between /d/ and /edit)
 // to pin it, e.g. if you ever have two files with the same name.
 const MC_SPREADSHEET_ID = "";
-// Optional: an address to email for every new row, e.g. "bill@stadiaip.com".
-const MC_NOTIFY_EMAIL = "";
+// Every new submission is emailed here (comma-separate to add more addresses).
+// Hitting Reply in the email goes straight to the person who filled in the form.
+const MC_NOTIFY_EMAIL = "bill@stadiaip.com";
 
 const MC_TABS = {
   order: {
@@ -71,7 +74,9 @@ function doPost(e) {
     values[data.form === "order" ? "Product Page" : "Page"] = data.page || "";
     mcAppend_(sheet, tab.headers, values);
 
-    mcNotify_(book, tab.name, values);
+    // The row is already saved, so a mail problem (e.g. the daily quota)
+    // must not make the site tell the visitor their request failed.
+    try { mcNotify_(book, tab.name, values); } catch (err) { console.error("Notify email failed: " + err); }
     return mcJson_({ ok: true, id: data.id, sheet: book.getName(), tab: tab.name });
   } catch (err) {
     return mcJson_({ ok: false, error: String(err) });
@@ -144,16 +149,33 @@ function mcNotify_(book, tabName, values) {
   if (!MC_NOTIFY_EMAIL) return;
   const who = values["Name"] || [values["First name"], values["Last name"]].filter(Boolean).join(" ") || values["Email"] || "Someone";
   const what = values["Product"] ? ` — ${values["Product"]}` : "";
-  const body = Object.keys(values)
-    .filter((k) => values[k] !== "" && k !== "User Agent")
-    .map((k) => `${k}: ${values[k] instanceof Date ? values[k].toLocaleString() : values[k]}`)
-    .join("\n");
+  const rows = Object.keys(values)
+    .filter((k) => values[k] !== "" && values[k] != null && k !== "User Agent" && k !== "Status")
+    .map((k) => [k, values[k] instanceof Date
+      ? Utilities.formatDate(values[k], "America/New_York", "MMM d, yyyy h:mm a z")
+      : String(values[k])]);
+  const body = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
+  const html =
+    `<p style="font:15px Arial,sans-serif">New submission from the Marland Continental website (${mcEsc_(tabName)}).</p>` +
+    `<table style="font:14px Arial,sans-serif;border-collapse:collapse">` +
+    rows.map(([k, v]) =>
+      `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top;white-space:nowrap">${mcEsc_(k)}</td>` +
+      `<td style="padding:4px 0;white-space:pre-wrap">${mcEsc_(v)}</td></tr>`).join("") +
+    `</table>` +
+    `<p style="font:14px Arial,sans-serif">Reply to this email to answer ${mcEsc_(who)} directly. ` +
+    `<a href="${book.getUrl()}">Open the sheet</a></p>`;
   MailApp.sendEmail({
     to: MC_NOTIFY_EMAIL,
     subject: `New ${tabName.replace(/s$/, "").toLowerCase()}: ${who}${what}`,
-    body: body + "\n\nOpen the sheet: " + book.getUrl(),
+    body: body + "\n\nReply to this email to answer them directly.\nOpen the sheet: " + book.getUrl(),
+    htmlBody: html,
+    name: "Marland Continental website",
     replyTo: values["Email"] || undefined,
   });
+}
+
+function mcEsc_(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
 function mcJson_(obj) {
@@ -167,6 +189,16 @@ function mcSetup() {
   const blank = book.getSheetByName("Sheet1");
   if (blank && blank.getLastRow() === 0 && book.getSheets().length > 1) book.deleteSheet(blank);
   Logger.log(`Ready. Submissions go to "${book.getName()}": ${book.getUrl()}`);
+}
+
+/** Sends one sample notification to MC_NOTIFY_EMAIL without touching the sheet. */
+function mcTestEmail() {
+  mcNotify_(mcBook_(), "Contact Messages", {
+    "Request ID": "test-email", "Submitted At": new Date(), "Inquiry": "Buying a facility",
+    "Name": "Test Person", "Email": "test@example.org", "Organization": "Test High School",
+    "Message": "This is a test notification from the Marland Continental forms script.",
+  });
+  Logger.log("Sent a test email to " + MC_NOTIFY_EMAIL + ". Daily email quota left: " + MailApp.getRemainingDailyQuota());
 }
 
 /** Optional: adds a test row to each tab (delete them afterwards). */
