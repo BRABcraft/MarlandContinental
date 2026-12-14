@@ -55,7 +55,9 @@ The script always writes to the sheet named **Marland Continental Quotes**, whic
 - **Contact Messages**: inquiry type, name, email, organization, phone, message, the product (when they came from a product or future-market link) and whether they want updates.
 - **Consultation Requests**: name, email and school or organization.
 
-Rows are written by column name, so you can reorder or add columns in the sheet freely. A new form field shows up as a new column automatically. To get an email for every new row, set `MC_NOTIFY_EMAIL` near the top of `Code.gs` (e.g. `"bill@stadiaip.com"`).
+Rows are written by column name, so you can reorder or add columns in the sheet freely. A new form field shows up as a new column automatically.
+
+**Email notifications**: every submission is also emailed to `MC_NOTIFY_EMAIL` at the top of `Code.gs` (currently `bill@stadiaip.com`; comma-separate to add more). The email lists every field, and its Reply-To is the visitor's address, so Bill can answer by hitting Reply. It's sent from the Google account that deployed the script. Run `mcTestEmail` from the editor to send one sample without adding a row. If the email fails (Gmail allows about 100 a day on a free account), the row is still saved and the visitor still sees success.
 
 > **If you edit `Code.gs` later**, publish a new version: **Deploy → Manage deployments → ✏ Edit → Version: New version → Deploy**. The URL stays the same.
 
